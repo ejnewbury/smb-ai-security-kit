@@ -1,0 +1,8 @@
+[project]
+name = "smb-ai-security-kit"
+version = "0.1.0"
+description = "The zero-day shield layer for a small business: match an advisory to what the client actually runs, apply only a pre-approved control, and report the exposure window."
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,6 @@
+[
+  {"control": "geo-limit the exposed admin interface", "action": "restrict the admin panel to the office range", "applies_to": "edge_device", "pre_approved": true},
+  {"control": "virtual patch at the edge", "action": "apply the WAF rule for this CVE", "applies_to": "waf", "pre_approved": true},
+  {"control": "restart the service", "action": "restart the affected process", "applies_to": "server", "pre_approved": false},
+  {"control": "force MFA re-authentication", "action": "sign out all sessions", "applies_to": "identity", "pre_approved": true}
+]

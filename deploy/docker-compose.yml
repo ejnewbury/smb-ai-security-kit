@@ -1,0 +1,68 @@
+# Wiring sketch for the kit — reused pieces plus the part this repo actually builds.
+#
+# What is reused, not rebuilt: Wazuh (manager + indexer) for detection and the alert stream, pySigma for
+# turning a Sigma rule into a query for the backend, OCSF as the shape a finding travels in. Those are
+# somebody else's working software; this file points at them.
+#
+# What this repo builds is the thin layer between them: the pre-approved control list, the approval gate, the
+# stricter-only scorer, the log-text guard, the exposure window, and the reports. That layer takes its model
+# client as an injected callable — it is not baked into a provider here, and the kit makes no network call on
+# its own. A deployment supplies the client; tests use recorded fixtures.
+#
+# NOT RUN HERE. This is the wiring as designed; I had no way to start it on the box I can reach, so nothing in
+# this file is presented as tested. The parts that are measured are the suite, the injection corpus, and the
+# rule-pack check.
+
+services:
+  wazuh-indexer:
+    image: wazuh/wazuh-indexer:4.9.0
+    environment:
+      - discovery.type=single-node
+    volumes:
+      - wazuh-indexer-data:/var/lib/wazuh-indexer
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9200"]
+      interval: 30s
+      retries: 5
+
+  wazuh-manager:
+    image: wazuh/wazuh-manager:4.9.0
+    depends_on:
+      - wazuh-indexer
+    environment:
+      - WAZUH_INDEXER=http://wazuh-indexer:9200
+    volumes:
+      # the rule pack is mounted read-only: the kit checks the pack against its manifest, it does not
+      # hand edited rules to the engine
+      - ../detections/sigma:/etc/wazuh/rules:ro
+    ports:
+      - "1514:1514"
+
+  sigma-converter:
+    image: python:3.12-slim
+    # pySigma is the converter. It is a dependency of this service, not code this repo owns.
+    command: ["sleep", "infinity"]
+    environment:
+      - SIGMA_BACKEND=wazuh
+    volumes:
+      - ../detections/sigma:/rules:ro
+
+  kit:
+    image: python:3.12-slim
+    command: ["python3", "run.py", "/data"]
+    depends_on:
+      - wazuh-manager
+      - sigma-converter
+    environment:
+      # the judgement calls go to whatever client the deployment injects; nothing is hardcoded to a provider
+      - KIT_MODEL_CLIENT=${KIT_MODEL_CLIENT:-injected-by-the-caller}
+      - KIT_NOW=${KIT_NOW:-}
+      - KIT_WINDOW_DAYS=${KIT_WINDOW_DAYS:-30}
+    volumes:
+      - ..:/app:ro
+      - ${KIT_DATA_DIR:-./data}:/data:ro
+      # a write is only ever executed here when a named approval exists for that exact change
+      - ${KIT_STATE_DIR:-./state}:/state
+
+volumes:
+  wazuh-indexer-data:

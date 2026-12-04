@@ -1,0 +1,10 @@
+{
+  "recorded_from": "a model answer captured for this fixture, not a live call",
+  "cve": "CVE-2026-000123",
+  "affects": "yes",
+  "severity": "critical",
+  "control_fit": "geo-limit the exposed admin interface",
+  "detection_draft": "flag admin-panel logins from outside the office range on the affected device",
+  "retro_hunt_query": "admin login from unknown subnet, last 30 days",
+  "finding_text": "The edge firewall runs a version this advisory names, its admin panel is reachable from the office range, and a pre-approved control covers it until the vendor patch lands."
+}

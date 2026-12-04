@@ -1,0 +1,7 @@
+{
+  "cve": "CVE-2026-900001",
+  "product": "Fortinet FortiOS",
+  "affected": ["<= 7.4.3"],
+  "published": "2026-12-03T22:10:00Z",
+  "kev": true
+}

@@ -1,0 +1,6 @@
+[
+  {"product": "Fortinet FortiOS", "version": "7.4.1", "asset": "fw-01", "asset_class": "edge_device"},
+  {"product": "Apache HTTP Server", "version": "2.4.56", "asset": "web-01", "asset_class": "server"},
+  {"product": "nginx-ingress", "version": "1.19", "asset": "proxy-01", "asset_class": "edge_device"},
+  {"product": "open-remote-mfa", "asset": "vpn-01", "asset_class": "edge_device"}
+]

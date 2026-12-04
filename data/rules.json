@@ -1,0 +1,5 @@
+[
+  {"cve": "CVE-2026-000123", "rule_id": "zdp-fortios-admin-visit", "signature": "admin login from (office range|unknown subnet)"},
+  {"cve": "CVE-2026-000124", "rule_id": "zdp-nginx-no-signature"},
+  {"cve": "CVE-2026-900001", "rule_id": "zdp-drill-fortios", "signature": "admin login from unknown subnet"}
+]

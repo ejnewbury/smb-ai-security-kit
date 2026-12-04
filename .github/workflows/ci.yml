@@ -1,0 +1,20 @@
+name: kit checks
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: suite (no install; the kit is standard library only)
+        run: python3 -m pytest -q
+      - name: the injection corpus, line by line
+        run: python3 harness/eval.py
+      - name: the rule pack against its manifest
+        run: python3 -c "import zdp.rulepack,sys; sys.exit(zdp.rulepack.verify('detections/sigma')[0])"
+      - name: secrets
+        run: |
+          curl -sL https://github.com/gitleaks/gitleaks/releases/download/v8.57.0/gitleaks_8.57.0_linux_x64.tar.gz | tar xz
+          ./gitleaks detect --no-git -s .

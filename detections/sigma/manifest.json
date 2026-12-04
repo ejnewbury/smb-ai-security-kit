@@ -1,0 +1,5 @@
+{
+  "pack": "smb-ai-security-kit example rules",
+  "note": "synthetic example rules for the format; the converter is pySigma, which this kit does not rebuild",
+  "rules": ["zdp-inbox-redirect-changed", "zdp-impossible-travel"]
+}

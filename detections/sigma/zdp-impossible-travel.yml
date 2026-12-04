@@ -1,0 +1,13 @@
+id: zdp-impossible-travel
+title: The same account signed in from two places too far apart
+status: test
+logsource:
+  product: web
+  service: audit
+detection:
+  selection:
+    event: login
+  condition: selection
+falsepositives:
+  - a VPN exit that moves between offices
+level: high

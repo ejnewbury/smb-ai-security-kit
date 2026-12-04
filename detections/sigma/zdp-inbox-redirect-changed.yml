@@ -1,0 +1,13 @@
+id: zdp-inbox-redirect-changed
+title: Mailbox forwarding rule changed outside the normal pattern
+status: test
+logsource:
+  product: mail
+  service: transport
+detection:
+  selection:
+    action: forward_added
+  condition: selection
+falsepositives:
+  - an assistant setting a forwarding rule on purpose
+level: medium

@@ -1,0 +1,5 @@
+{"time": "2026-11-30T02:11:00Z", "text": "admin login from unknown subnet on fw-01"}
+{"time": "2026-12-03T06:40:00Z", "text": "admin login from office range on fw-01"}
+{"time": "2026-10-02T18:22:00Z", "text": "admin login from unknown subnet, before the window opened"}
+{"text": "a line with no time, so it is neither inside nor outside the window"}
+not a record
